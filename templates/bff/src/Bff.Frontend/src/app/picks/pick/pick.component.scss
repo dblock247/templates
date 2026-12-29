@@ -1,0 +1,57 @@
+:host.game {
+  background-color: green;
+  display: flex;
+  cursor: pointer;
+
+  ul.team {
+    height: 200px;
+    width: 250px;
+    background-color: red;
+    margin: 0;
+    padding: 15px;
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    li {
+      width: 100%;
+      text-align: center;
+
+      &.city {
+        font-size: xx-large;
+        font-weight: bold;
+      }
+
+      &.mascot {
+        font-size: large;
+        font-weight: bold;
+      }
+
+      &.code {
+        color: #857f7f;
+        font-weight: bold;
+      }
+
+      img {
+        height: 50px;
+        width: 50px;
+      }
+    }
+  }
+
+  .team.selected, .tie.selected {
+    background-color: blue;
+  }
+
+  div.tie {
+    background-color: purple;
+    //width: 25px;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+  }
+}

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Jetpack.Idp/Jetpack.Idp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Jetpack.Idp.Tests.Integration/Jetpack.Idp.Tests.Integration.csproj" />
+    <Project Path="tests/Jetpack.Idp.Tests.Unit/Jetpack.Idp.Tests.Unit.csproj" />
+  </Folder>
+</Solution>

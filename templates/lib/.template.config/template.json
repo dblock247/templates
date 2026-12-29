@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json.schemastore.org/template",
+  "author": "Londre Blocker",
+  "classifications": ["Common", "Library", "Lib"],
+  "identity": "Jetpack.Templats.Lib",
+  "name": "Jetpack Library",
+  "shortName": "jplib",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "sourceName": "Jetpack",
+  "constraints": {
+    "linux-osx-windows": {
+      "type": "os",
+      "args": [ "Linux", "OSX", "Windows" ]
+    },
+    "sdk-only": {
+      "type": "host",
+      "args": [
+        {
+          "hostname": "dotnetcli",
+          "version": "11.*"
+        }
+      ]
+    },
+    "dotnet-11-sdk": {
+      "type": "sdk-version",
+      "args": [ "11.*" ]
+    }
+  },
+  "symbols": {
+    "CreateSolutionFile": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "true",
+      "defaultIfOptionWithoutValue": "true",
+      "description": "Create a Solution file."
+    }
+  },
+  "guids": [
+    "6defe471-e866-4057-becc-a98aa63138f8"
+  ],
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [ ".vs/**", ".git/**", ".idea/**" ],
+          "copyOnly": [ "**/Directory.Packages.props", "**/nuget.config" ]
+        },
+        {
+          "condition": "(!CreateSolutionFile)",
+          "exclude": [ "Jetpack.slnx" ]
+        }
+      ]
+    }
+  ],
+  "primaryOutputs": [
+    { "path": "./src/Jetpack/Jetpack.csproj" },
+    { "path": "./tests/Jetpack.Tests.Unit/Jetpack.Tests.Unit.csproj" }
+  ],
+  "postActions": [
+    {
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [
+        { "text": "Run 'dotnet restore' for the generated projects." }
+      ],
+      "continueOnError": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/template",
+  "author": "Londre Blocker",
+  "classifications": [ "Common", "Code", "Snippet"],
+  "identity": "Jetpack.Templats.Snippets.Handler",
+  "name": "Jetpack Snippet Handler",
+  "shortName": "jphandler",
+  "tags": {
+    "language": "C#",
+    "type": "item"
+  },
+  "sourceName": "Jetpack",
+  "symbols": {
+    "RootNamepace": {
+      "type": "bind",
+      "binding": "msbuild:RootNamespace",
+      "defaultValue": "System"
+    },
+    "Namespace": {
+      "type": "parameter",
+      "dataType": "text"
+    },
+    "ComputedNamespace": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": {
+        "sourceVariableName": "Namespace",
+        "fallbackVariableName": "RootNamepace"
+      },
+      "replaces": "Jetpack.Handler",
+      "fileRename": "Jetpack"
+    }
+  }
+}

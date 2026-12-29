@@ -1,0 +1,74 @@
+# ASP.NET
+# Build and test ASP.NET projects.
+# Add steps that publish symbols, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/apps/aspnet/build-aspnet-4
+
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  solution: '**/*.slnx'
+  buildPlatform: 'Any CPU'
+
+stages:
+  - stage: "ci"
+    displayName: "Continuous Integration"
+    jobs:
+      - job: publish_jetpack_results
+        displayName: "Package Jetpack.Results Library"
+        steps:
+
+          - task: UseDotNet@2
+            displayName: 'Install SDK'
+            inputs:
+              packageType: 'sdk'
+              version: '11.x'
+
+          - task: DotNetCoreCLI@2
+            displayName: 'Publish net8.0 Package'
+            inputs:
+              command: 'publish'
+              publishWebProjects: false
+              projects: 'src/Jetpack.Results/Jetpack.Results.csproj'
+              arguments: '--output $(build.artifactstagingdirectory) --framework net8.0 --configuration $(Configuration)'
+
+          - task: DotNetCoreCLI@2
+            displayName: 'Publish net9.0 Package'
+            inputs:
+              command: 'publish'
+              publishWebProjects: false
+              projects: 'src/Jetpack.Results/Jetpack.Results.csproj'
+              arguments: '--output $(build.artifactstagingdirectory) --framework net9.0 --configuration $(Configuration)'
+
+          - task: DotNetCoreCLI@2
+            displayName: 'Publish net11.0 Package'
+            inputs:
+              command: 'publish'
+              publishWebProjects: false
+              projects: 'src/Jetpack/Jetpack.csproj'
+              arguments: '--output $(build.artifactstagingdirectory) --framework net11.0 --configuration $(Configuration)'
+
+          - task: DotNetCoreCLI@2
+            displayName: Pack
+            inputs:
+              command: 'pack'
+              packagesToPack: 'src/Jetpack/Jetpack.csproj'
+              nobuild: true
+
+          - task: DotNetCoreCLI@2
+            displayName: Push
+            inputs:
+              command: 'push'
+              packagesToPush: '$(Build.ArtifactStagingDirectory)/*.nupkg'
+              nuGetFeedType: 'internal'
+              publishVstsFeed: '07408426-7ee3-4dab-833f-19fd1f95deb6/fe096e4b-d8cb-45c8-a239-3679ce36eb9e'
+
+          - task: PublishBuildArtifacts@1
+            displayName: Publish
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+              ArtifactName: 'drop'
+              publishLocation: 'Container'

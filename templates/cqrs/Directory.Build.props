@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <UserSecretsId>6defe471-e866-4057-becc-a98aa63138f8</UserSecretsId>
+    <Authors>Londre Blocker</Authors>
+    <Company>Londre Blocker</Company>
+    <Copyright>Londre Blocker</Copyright>
+    <Product>Jetpack Templates</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" Visible="false" PackagePath="/" />
+  </ItemGroup>
+  <PropertyGroup>
+    <NetCoreFramework>net11.0</NetCoreFramework>
+    <XunitVersion>3.2.0</XunitVersion>
+    <MicrosoftExtensionsVersion>10.0.1</MicrosoftExtensionsVersion>
+  </PropertyGroup>
+</Project>

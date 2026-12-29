@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+<!--#if (UsePostgres) -->
+    <PackageReference Include="dbup-postgresql" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+<!--#endif -->
+<!--#if (UseSqlServer) -->
+    <PackageReference Include="dbup-sqlserver" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+<!--#endif -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Scripts\**\*.sql" />
+  </ItemGroup>
+
+</Project>

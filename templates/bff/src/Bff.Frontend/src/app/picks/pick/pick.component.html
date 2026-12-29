@@ -1,0 +1,33 @@
+<ul class="team"
+    (click)="onSelected(pick().away.referenceId)"
+    [class.selected]="pick().selection === pick().away.referenceId">
+
+  <li class="city">{{ pick().away.city }}</li>
+  <li class="mascot">{{ pick().away.mascot }}</li>
+  <li class="code">{{ pick().away.code }}</li>
+  <li class="img"><img
+    ngSrc="{{ pick().away.logo }}"
+    [height]="50"
+    [width]="50"
+    [alt]="pick().away.code"> </li>
+</ul>
+
+<div class="tie"
+ (click)="onSelected(0)"
+ [class.selected]="pick().selection === 0">
+  <p>TIE</p>
+</div>
+
+<ul class="team"
+    (click)="onSelected(pick().home.referenceId)"
+    [class.selected]="pick().selection === pick().home.referenceId">
+
+  <li class="city">{{ pick().home.city }}</li>
+  <li class="mascot">{{ pick().home.mascot }}</li>
+  <li class="code">{{ pick().home.code }}</li>
+  <li class="img"><img
+    ngSrc="{{ pick().home.logo }}"
+    [height]="50"
+    [width]="50"
+    [alt]="pick().home.code"> </li>
+</ul>

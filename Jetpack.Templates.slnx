@@ -1,0 +1,58 @@
+<Solution>
+  <Folder Name="/templates/" />
+  <Folder Name="/templates/bff/" />
+  <Folder Name="/templates/bff/src/">
+    <Project Path="templates/bff/src/Bff.Backend/Bff.Backend.csproj" />
+    <Project Path="templates/bff/src/Bff.Frontend/Bff.Frontend.esproj" />
+  </Folder>
+  <Folder Name="/templates/cli/" />
+  <Folder Name="/templates/cli/src/">
+    <Project Path="templates/cli/src/Jetpack.Cli/Jetpack.Cli.csproj" />
+  </Folder>
+  <Folder Name="/templates/cli/tests/">
+    <Project Path="templates/cli/tests/Jetpack.Cli.Tests.Unit/Jetpack.Cli.Tests.Unit.csproj" />
+  </Folder>
+  <Folder Name="/templates/cqrs/" />
+  <Folder Name="/templates/cqrs/db/">
+    <Project Path="templates/cqrs/db/Jetpack.DbUpdate/Jetpack.DbUpdate.csproj" />
+    <Project Path="templates/cqrs/db/Jetpack.DbWorker/Jetpack.DbWorker.csproj" />
+  </Folder>
+  <Folder Name="/templates/cqrs/src/">
+    <Project Path="templates/cqrs/src/Jetpack.Application/Jetpack.Application.csproj" />
+    <Project Path="templates/cqrs/src/Jetpack.Domain/Jetpack.Domain.csproj" />
+    <Project Path="templates/cqrs/src/Jetpack.Infrastructure/Jetpack.Infrastructure.csproj" />
+    <Project Path="templates/cqrs/src/Jetpack.WebApi/Jetpack.WebApi.csproj" />
+    <Project Path="templates/cqrs/src/Jetpack.Worker/Jetpack.Worker.csproj" />
+  </Folder>
+  <Folder Name="/templates/cqrs/tests/">
+    <Project Path="templates/cqrs/tests/Jetpack.Application.Tests.Unit/Jetpack.Application.Tests.Unit.csproj" />
+    <Project Path="templates/cqrs/tests/Jetpack.Domain.Tests.Unit/Jetpack.Domain.Tests.Unit.csproj" />
+    <Project Path="templates/cqrs/tests/Jetpack.Infrastructure.Tests.Unit/Jetpack.Infrastructure.Tests.Unit.csproj" />
+    <Project Path="templates/cqrs/tests/Jetpack.Tests.Architecture/Jetpack.Tests.Architecture.csproj" />
+    <Project Path="templates/cqrs/tests/Jetpack.Tests.Benchmark/Jetpack.Tests.Benchmark.csproj" />
+    <Project Path="templates/cqrs/tests/Jetpack.Tests.Common/Jetpack.Tests.Common.csproj" />
+    <Project Path="templates/cqrs/tests/Jetpack.WebApi.Tests.Integration/Jetpack.WebApi.Tests.Integration.csproj" />
+  </Folder>
+  <Folder Name="/templates/idp/" />
+  <Folder Name="/templates/idp/src/">
+    <Project Path="templates/idp/src/Jetpack.Idp/Jetpack.Idp.csproj" />
+  </Folder>
+  <Folder Name="/templates/idp/tests/">
+    <Project Path="templates/idp/tests/Jetpack.Idp.Tests.Integration/Jetpack.Idp.Tests.Integration.csproj" />
+    <Project Path="templates/idp/tests/Jetpack.Idp.Tests.Unit/Jetpack.Idp.Tests.Unit.csproj" />
+  </Folder>
+  <Folder Name="/templates/lib/" />
+  <Folder Name="/templates/lib/src/">
+    <Project Path="templates/lib/src/Jetpack/Jetpack.csproj" />
+  </Folder>
+  <Folder Name="/templates/lib/tests/">
+    <Project Path="templates/lib/tests/Jetpack.Tests.Unit/Jetpack.Tests.Unit.csproj" />
+  </Folder>
+  <Folder Name="/templates/snippets/">
+    <Project Path="templates/snippets/Jetpack/Jetpack.csproj" />
+  </Folder>
+  <Folder Name="/templates/test/">
+    <Project Path="templates/test/Jetpack.Tests.Integration/Jetpack.Tests.Integration.csproj" />
+    <Project Path="templates/test/Jetpack.Tests.Unit/Jetpack.Tests.Unit.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,39 @@
+@page
+@model Jetpack.Idp.Pages.MfaRegistration.Index
+
+@{
+  Layout = "_Layout";
+
+  <div class="page-header">
+    <h1>Register for MFA</h1>
+  </div>
+
+  <partial name="_ValidationSummary" />
+
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Scan the QR Cod with your authenticator application, or manually
+            enter the code you see underneath the QR code in your authenticator application</h3>
+        </div>
+        <div class="panel-body">
+          <form asp-page="/MfaRegistration/Index">
+            <fieldset>
+              <input type="hidden" asp-for="Input.Secret" />
+              <div class="from-group">
+                <div class="qrCode">
+                  <img src="@Model.View.ImageSrc" height="150" width="150" alt="Authenticator setup QR code"/>
+                </div>
+              </div>
+              <div id="qrCodeKeyUri">@Model.View.KeyUri</div>
+              <div class="from-group">
+                <button class="btn btn-primary">Registration Successful</button>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+}

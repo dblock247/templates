@@ -1,0 +1,19 @@
+<!-- https://learn.microsoft.com/en-us/visualstudio/javascript/javascript-project-system-msbuild-reference?view=visualstudio -->
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.1738743">
+
+  <PropertyGroup>
+    <StartupCommand>npm start</StartupCommand>
+    <ShouldRunNpmInstall>true</ShouldRunNpmInstall>
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+    <JavaScriptTestFramework>Vite</JavaScriptTestFramework>
+    <!-- Allows the build (or compile) script located on package.json to run on Build -->
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+    <!-- Folder where production build objects will be placed -->
+    <PublishAssetsDirectory>$(MSBuildProjectDirectory)\dist\bff.frontend\</PublishAssetsDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="src\app\shared\" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+@for(slot of slots() | keyvalue; track slot.key) {
+  @if (slot.value.length > 0) {
+    <section class="time-slot">
+      <div class="header">{{ slot.key | titlecase }}</div>
+      <div class="body">
+        @for (pick of slot.value; track pick.id) {
+          <div class="game">
+            <app-pick
+              [pick]="pick">
+            </app-pick>
+          </div>
+        }
+      </div>
+    </section>
+  }
+}

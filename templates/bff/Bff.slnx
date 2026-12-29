@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bff.Backend/Bff.Backend.csproj" />
+    <Project Path="src/Bff.Frontend/Bff.Frontend.esproj" />
+  </Folder>
+</Solution>

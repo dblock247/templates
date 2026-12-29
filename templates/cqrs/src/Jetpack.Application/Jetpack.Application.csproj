@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dumpify" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+<!--/-:replacements:noEmit -->
+    <PackageReference Include="Jetpack.Results" />
+    <PackageReference Include="Mapster.DependencyInjection" />
+<!--/+:replacements:noEmit -->
+    <PackageReference Include="Mediator.Abstractions" Condition="'$(UseMediator)' == 'true' Or '$(UseMediator)' == ''" />
+    <PackageReference Include="Mediator.SourceGenerator" Condition="'$(UseMediator)' == 'true' Or '$(UseMediator)' == ''">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="NodaTime" />
+    <PackageReference Include="System.Linq.Dynamic.Core" />
+    <PackageReference Include="WolverineFx" Condition="'$(UseWolverine)' == 'true' Or '$(UseWolverine)' == ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Jetpack.Domain\Jetpack.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

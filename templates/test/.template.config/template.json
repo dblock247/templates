@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json.schemastore.org/template",
+  "author": "Londre Blocker",
+  "classifications": ["Test", "xUnit", "Web"],
+  "identity": "Jetpack.Templats.Tests",
+  "name": "Jetpack Tests",
+  "shortName": "jptest",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "Jetpack",
+  "constraints": {
+    "linux-osx-windows": {
+      "type": "os",
+      "args": [ "Linux", "OSX", "Windows" ]
+    },
+    "sdk-only": {
+      "type": "host",
+      "args": [
+        {
+          "hostname": "dotnetcli",
+          "version": "11.*"
+        }
+      ]
+    },
+    "dotnet-11-sdk": {
+      "type": "sdk-version",
+      "args": [ "11.*" ]
+    }
+  },
+  "symbols": {
+    "Test": {
+      "type": "parameter",
+      "dataType": "choice",
+      "defaultValue": "unit",
+      "defaultIfOptionWithoutValue": "unit",
+      "description": "Select the type of test project to generate.",
+      "choices": [
+        {
+          "choice": "unit",
+          "displayName": "Unit",
+          "description": "Generate Jetpack unit test project"
+        },
+        {
+          "choice": "integration",
+          "displayName": "Integration",
+          "description": "Generate integration test project"
+        }
+      ]
+    },
+    "UnitTest": {
+      "type": "computed",
+      "description": "Project type unit?",
+      "value": "(Test == \"unit\")"
+    },
+    "IntegrationTest": {
+      "type": "computed",
+      "description": "Project type integration?",
+      "value": "(Test == \"integration\")"
+    }
+  },
+  "guids": [
+    "6defe471-e866-4057-becc-a98aa63138f8"
+  ],
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [ ".vs/**", ".git/**", ".idea/**", "**/.DS_Store" ],
+          "copyOnly": [ "Directory.Packages.props" ]
+        },
+        {
+          "condition": "(!UnitTest)",
+          "exclude": [ "**/Jetpack.Tests.Unit/**/*" ]
+        },
+        {
+          "condition": "(!IntegrationTest)",
+          "exclude": [ "**/Jetpack.Tests.Integration/**/*" ]
+        }
+      ]
+    }
+  ],
+  "primaryOutputs": [
+    { "path": "./Jetpack.Tests.Unit/Jetpack.Tests.Unit.csproj", "condition": "(UnitTest)" },
+    { "path": "./Jetpack.Tests.Integration/Jetpack.Tests.Integration.csproj", "condition": "(IntegrationTest)" }
+  ],
+  "postActions": [
+    {
+      "description": "Add projects to solution",
+      "manualInstructions": [ { "text": "Add generated project to solution manually." } ],
+      "args": {
+        "projectFiles": [
+          "./Jetpack.Tests.Unit/Jetpack.Tests.Unit.csproj",
+        ],
+        "solutionFolder": "tests"
+      },
+      "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+      "continueOnError": true,
+      "condition": "(UnitTest)",
+    },
+    {
+      "description": "Add projects to solution",
+      "manualInstructions": [ { "text": "Add generated project to solution manually." } ],
+      "args": {
+        "projectFiles": [
+          "./Jetpack.Tests.Integration/Jetpack.Tests.Integration.csproj",
+        ],
+        "solutionFolder": "tests"
+      },
+      "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+      "continueOnError": true,
+      "condition": "(IntegrationTest)",
+    },
+    {
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [
+        { "text": "Run 'dotnet restore'" }
+      ],
+      "continueOnError": true,
+      "args": {
+        "files": [
+          "**/*.csproj"
+        ]
+      }
+    }
+  ]
+}

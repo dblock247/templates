@@ -1,0 +1,23 @@
+section.header {
+  ul {
+    list-style: none;
+    //display: flex;
+
+    li {
+      cursor: pointer;
+      display: inline-block;
+      margin: 0 10px;
+
+      &:hover {
+        background-color: yellow;
+      }
+
+      button {
+        padding: 4px 8px;
+        color: white;
+        font-weight: bold;
+        background-color: blue;
+      }
+    }
+  }
+}

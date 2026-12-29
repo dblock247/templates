@@ -1,0 +1,30 @@
+:host.week {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 15px;
+
+  section.time-slot {
+    display: grid;
+    column-gap: 15px;
+    grid-template-columns: 50px 100%;
+
+    padding: 0 25px;
+    flex-wrap: wrap;
+
+    div.header {
+      background-color: yellow;
+      writing-mode: vertical-lr;
+      display: flex;
+      justify-content: center;
+      padding: 0 10px;
+      transform: rotate(180deg);
+    }
+
+    div.body {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+  }
+}

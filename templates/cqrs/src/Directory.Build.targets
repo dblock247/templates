@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup>
+    <InternalsVisibleTo Include="$(AssemblyName).Tests.Integration" />
+    <InternalsVisibleTo Include="$(AssemblyName).Tests.Unit" />
+    <InternalsVisibleTo Include="Jetpack.Tests.Architecture" />
+    <InternalsVisibleTo Include="Jetpack.Tests.Benchmarks" />
+    <InternalsVisibleTo Include="Jetpack.WebApi.Tests.Integration" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" Visible="false" PackagePath="/" />
+  </ItemGroup>
+</Project>

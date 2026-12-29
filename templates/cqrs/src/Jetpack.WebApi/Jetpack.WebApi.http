@@ -1,0 +1,32 @@
+POST {{baseUrl}}/api/v1/Account/login-cookie
+Accept: application/json
+Content-Type: application/json
+
+{
+  "Username": "Londre",
+  "Password": "test"
+}
+
+###
+
+POST {{baseUrl}}/api/v1/Account/login-jwt
+Accept: application/json
+Content-Type: application/json
+
+{
+  "Username": "Londre",
+  "Password": "test"
+}
+
+###
+
+POST {{baseUrl}}/api/v1/Account/logout
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/api/v1/weatherforecast
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###

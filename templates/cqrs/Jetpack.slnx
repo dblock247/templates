@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/db/">
+    <Project Path="db/Jetpack.DbUpdate/Jetpack.DbUpdate.csproj" />
+    <Project Path="db/Jetpack.DbWorker/Jetpack.DbWorker.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Jetpack.Application/Jetpack.Application.csproj" />
+    <Project Path="src/Jetpack.Domain/Jetpack.Domain.csproj" />
+    <Project Path="src/Jetpack.Infrastructure/Jetpack.Infrastructure.csproj" />
+    <Project Path="src/Jetpack.WebApi/Jetpack.WebApi.csproj" />
+    <Project Path="src/Jetpack.Worker/Jetpack.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Jetpack.Application.Tests.Unit/Jetpack.Application.Tests.Unit.csproj" />
+    <Project Path="tests/Jetpack.Domain.Tests.Unit/Jetpack.Domain.Tests.Unit.csproj" />
+    <Project Path="tests/Jetpack.Infrastructure.Tests.Unit/Jetpack.Infrastructure.Tests.Unit.csproj" />
+    <Project Path="tests/Jetpack.Tests.Architecture/Jetpack.Tests.Architecture.csproj" />
+    <Project Path="tests/Jetpack.Tests.Benchmark/Jetpack.Tests.Benchmark.csproj" />
+    <Project Path="tests/Jetpack.Tests.Common/Jetpack.Tests.Common.csproj" />
+    <Project Path="tests/Jetpack.WebApi.Tests.Integration/Jetpack.WebApi.Tests.Integration.csproj" />
+  </Folder>
+</Solution>

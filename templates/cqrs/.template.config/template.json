@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json.schemastore.org/template",
+  "author": "Londre Blocker",
+  "classifications": ["Web", "Web API", "API", "Service", "CQRS"],
+  "identity": "Jetpack.Templats.CQRS",
+  "name": "Jetpack CQRS",
+  "shortName": "jpcqrs",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "sourceName": "Jetpack",
+  "constraints": {
+    "linux-osx-windows": {
+      "type": "os",
+      "args": [ "Linux", "OSX", "Windows" ]
+    },
+    "sdk-only": {
+      "type": "host",
+      "args": [
+        {
+          "hostname": "dotnetcli",
+          "version": "11.*"
+        }
+      ]
+    },
+    "dotnet-11-sdk": {
+      "type": "sdk-version",
+      "args": [ "11.*" ]
+    }
+  },
+  "symbols": {
+    "CreateSolutionFile": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "true",
+      "defaultIfOptionWithoutValue": "true",
+      "description": "Create a Solution file."
+    },
+    "Git": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "true",
+      "defaultIfOptionWithoutValue": "true",
+      "description": "Create a Solution file."
+    },
+    "UseGit": {
+      "type": "computed",
+      "description": "Initialize Git Repository?",
+      "value": "(Git)"
+    },
+    "MediatorProvider": {
+      "type": "parameter",
+      "dataType": "choice",
+      "defaultValue": "mediator",
+      "defaultIfOptionWithoutValue": "npsql",
+      "description": "Select the database provider (sql server or postgres)",
+      "choices": [
+        {
+          "choice": "mediator",
+          "displayName": "Mediator",
+          "description": "Use Mediator Library"
+        },
+        {
+          "choice": "wolverine",
+          "displayName": "Wolverine",
+          "description": "Use Wolverine Library"
+        }
+      ]
+    },
+    "UseMediator": {
+      "type": "computed",
+      "description": "Use Postgres?",
+      "value": "(MediatorProvider == \"mediator\")"
+    },
+    "UseWolverine": {
+      "type": "computed",
+      "description": "Use MsSQL Server?",
+      "value": "(MediatorProvider == \"wolverine\")"
+    },
+    "DatabaseProvider": {
+      "type": "parameter",
+      "dataType": "choice",
+      "defaultValue": "npsql",
+      "defaultIfOptionWithoutValue": "npsql",
+      "description": "Select the database provider (sql server or postgres)",
+      "choices": [
+        {
+          "choice": "npsql",
+          "displayName": "Postgres",
+          "description": "Use Postgres with Entity Framework Core"
+        },
+        {
+          "choice": "sqlserver",
+          "displayName": "SQL Server",
+          "description": "Use SQL Server with Entity Framework Core"
+        }
+      ]
+    },
+    "UsePostgres": {
+      "type": "computed",
+      "description": "Use Postgres?",
+      "value": "(DatabaseProvider == \"npsql\")"
+    },
+    "UseSqlServer": {
+      "type": "computed",
+      "description": "Use MsSQL Server?",
+      "value": "(DatabaseProvider == \"sqlserver\")"
+    },
+    "ConnectionString": {
+      "type": "generated",
+      "generator": "switch",
+      "replaces": "{{ConnectionString}}",
+      "parameters": {
+        "datatype": "string",
+        "cases": [
+          {
+            "condition": "(UsePostgres)",
+            "value": "Host=localhost;Username=<user>;Password=<password>;Database=<database>"
+          },
+          {
+            "condition": "(UseSqlServer)",
+            "value": "Server=.;Database=<database>;Trusted_Connection=True;TrustServerCertificate=True;"
+          }
+        ]
+      }
+    },
+    "HttpPort": {
+      "type": "generated",
+      "generator": "port",
+      "parameters": {
+        "fallback":"5000",
+        "high": "9999"
+      },
+      "replaces": "5075"
+    },
+    "HttpsPort": {
+      "type": "generated",
+      "generator": "port",
+      "parameters": {
+        "fallback":"5001",
+        "high": "9999"
+      },
+      "replaces": "7259"
+    },
+  },
+  "guids": [
+    "6defe471-e866-4057-becc-a98aa63138f8"
+  ],
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [ ".vs/**", ".git/**", ".idea/**" ],
+          "copyOnly": [ "**/Directory.Packages.props", "**/nuget.config" ]
+        },
+        {
+          "condition": "(UseMediator)",
+          "exclude": [ "**/Jetpack.Application/Middleware/**/*" ]
+        },
+        {
+          "condition": "(!UseMediator)",
+          "exclude": [ "**/Jetpack.Application/PipelineBehaviors/**/*" ]
+        },
+        {
+          "condition": "(!CreateSolutionFile)",
+          "exclude": [ "Jetpack.slnx" ]
+        }
+      ]
+    }
+  ],
+  "primaryOutputs": [
+    { "path": "./db/Jetpack.DbUpdate/Jetpack.DbUpdate.csproj" },
+    { "path": "./src/Jetpack.WebApi/Jetpack.WebApi.csproj" },
+    { "path": "./src/Jetpack.Worker/Jetpack.Worker.csproj" },
+    { "path": "./tests/Jetpack.Application.Tests.Unit/Jetpack.Application.Tests.Unit.csproj" },
+    { "path": "./tests/Jetpack.Domain.Tests.Unit/Jetpack.Domain.Tests.Unit.csproj" },
+    { "path": "./tests/Jetpack.Infrastructure.Tests.Unit/Jetpack.Infrastructure.Tests.Unit.csproj" },
+    { "path": "./tests/Jetpack.Tests.Architecture/Jetpack.Tests.Architecture.csproj" },
+    { "path": "./tests/Jetpack.Tests.Benchmark/Jetpack.Tests.Benchmark.csproj" },
+    { "path": "./tests/Jetpack.WebApi.Tests.Integration/Jetpack.WebApi.Tests.Integration.csproj" }
+  ],
+  "postActions": [
+    {
+      "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+      "description": "Add db projects to solution",
+      "manualInstructions": [ { "text": "Run 'dotnet sln add ./db/**/*.csproj" } ],
+      "args": {
+        "projectFiles": [
+          "./db/Jetpack.DbUpdate/Jetpack.DbUpdate.csproj",
+          "./db/Jetpack.DbWorker/Jetpack.DbWorker.csproj",
+        ],
+        "solutionFolder": "db"
+      },
+      "continueOnError": true
+    },
+    {
+      "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+      "description": "Add src projects to solution",
+      "manualInstructions": [ { "text": "Run 'dotnet sln add ./src/**/*.csproj" } ],
+      "args": {
+        "projectFiles": [
+          "./src/Jetpack.Application/Jetpack.Application.csproj",
+          "./src/Jetpack.Domain/Jetpack.Domain.csproj",
+          "./src/Jetpack.Infrastructure/Jetpack.Infrastructure.csproj",
+          "./src/Jetpack.WebApi/Jetpack.WebApi.csproj",
+          "./src/Jetpack.Worker/Jetpack.Worker.csproj"
+        ],
+        "solutionFolder": "src"
+      },
+      "continueOnError": true
+    },
+    {
+      "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+      "description": "Add tests projects to solution",
+      "manualInstructions": [ { "text": "Run 'dotnet sln add ./tests/**/*.csproj" } ],
+      "args": {
+        "projectFiles": [
+          "./tests/Jetpack.Application.Tests.Unit/Jetpack.Application.Tests.Unit.csproj",
+          "./tests/Jetpack.Domain.Tests.Unit/Jetpack.Domain.Tests.Unit.csproj",
+          "./tests/Jetpack.Infrastructure.Tests.Unit/Jetpack.Infrastructure.Tests.Unit.csproj",
+          "./tests/Jetpack.Tests.Architecture/Jetpack.Tests.Architecture.csproj",
+          "./tests/Jetpack.Tests.Benchmark/Jetpack.Tests.Benchmark.csproj",
+          "./tests/Jetpack.Tests.Common/Jetpack.Tests.Common.csproj",
+          "./tests/Jetpack.WebApi.Tests.Integration/Jetpack.WebApi.Tests.Integration.csproj"
+        ],
+        "solutionFolder": "tests"
+      },
+      "continueOnError": true
+    },
+    {
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [
+        { "text": "Run 'dotnet restore'" }
+      ],
+      "continueOnError": false
+    }
+  ]
+}

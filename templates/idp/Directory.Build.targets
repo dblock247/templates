@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup>
+    <InternalsVisibleTo Include="$(AssemblyName).Tests.Integration" />
+    <InternalsVisibleTo Include="$(AssemblyName).Tests.Unit" />
+    <InternalsVisibleTo Include="Jetpack.Tests.Architecture" />
+    <InternalsVisibleTo Include="Jetpack.Tests.Benchmarks" />
+    <InternalsVisibleTo Include="Jetpack.Idp.Tests.Integration" />
+  </ItemGroup>
+</Project>

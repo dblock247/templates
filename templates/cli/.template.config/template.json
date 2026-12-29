@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json.schemastore.org/template",
+  "author": "Londre Blocker",
+  "classifications": ["Common", "Console", "Cli"],
+  "identity": "Jetpack.Templats.Cli",
+  "name": "Jetpack CLI",
+  "shortName": "jpcli",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "sourceName": "Jetpack",
+  "constraints": {
+    "linux-osx-windows": {
+      "type": "os",
+      "args": [ "Linux", "OSX", "Windows" ]
+    },
+    "sdk-only": {
+      "type": "host",
+      "args": [
+        {
+          "hostname": "dotnetcli",
+          "version": "11.*"
+        }
+      ]
+    },
+    "dotnet-11-sdk": {
+      "type": "sdk-version",
+      "args": [ "11.*" ]
+    }
+  },
+  "symbols": {
+    "MediatorProvider": {
+      "type": "parameter",
+      "dataType": "choice",
+      "defaultValue": "mediator",
+      "defaultIfOptionWithoutValue": "npsql",
+      "description": "Select the database provider (sql server or postgres)",
+      "choices": [
+        {
+          "choice": "mediator",
+          "displayName": "Mediator",
+          "description": "Use Mediator Library"
+        },
+        {
+          "choice": "wolverine",
+          "displayName": "Wolverine",
+          "description": "Use Wolverine Library"
+        }
+      ]
+    },
+    "UseMediator": {
+      "type": "computed",
+      "description": "Use Postgres?",
+      "value": "(MediatorProvider == \"mediator\")"
+    },
+    "UseWolverine": {
+      "type": "computed",
+      "description": "Use MsSQL Server?",
+      "value": "(MediatorProvider == \"wolverine\")"
+    },
+    "CreateSolutionFile": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "true",
+      "defaultIfOptionWithoutValue": "true",
+      "description": "Create a Solution file."
+    }
+  },
+  "guids": [
+    "6defe471-e866-4057-becc-a98aa63138f8"
+  ],
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [ ".vs/**", ".git/**", ".idea/**" ],
+          "copyOnly": [ "**/Directory.Packages.props", "**/nuget.config" ]
+        },
+        {
+          "condition": "(!CreateSolutionFile)",
+          "exclude": [ "Jetpack.slnx" ]
+        }
+      ]
+    }
+  ],
+  "primaryOutputs": [
+    { "path": "./src/Jetpack.Cli/Jetpack.Cli.csproj" },
+    { "path": "./tests/Jetpack.Cli.Tests.Unit/Jetpack.Cli.Tests.Unit.csproj" },
+  ],
+  "postActions": [
+    {
+      "description": "Add projects to solution",
+      "manualInstructions": [ { "text": "Add generated project to solution manually." } ],
+      "args": {
+        "projectFiles": [
+          "./src/Jetpack.Cli/Jetpack.Cli.csproj"
+        ],
+        "solutionFolder": "src"
+      },
+      "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+      "continueOnError": true
+    },
+    {
+      "description": "Add projects to solution",
+      "manualInstructions": [ { "text": "Add generated project to solution manually." } ],
+      "args": {
+        "projectFiles": [
+          "./tests/Jetpack.Cli.Tests.Unit/Jetpack.Cli.Tests.Unit.csproj"
+        ],
+        "solutionFolder": "tests"
+      },
+      "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+      "continueOnError": true
+    },
+    {
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [
+        { "text": "Run 'dotnet restore'" }
+      ],
+      "continueOnError": true,
+      "args": {
+        "files": [
+          "Jetpack.slnx"
+        ]
+      }
+    }
+  ]
+}
